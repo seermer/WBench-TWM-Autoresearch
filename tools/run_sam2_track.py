@@ -253,7 +253,7 @@ def main():
     parser.add_argument("--output_base", type=str, help="Batch: output base directory")
     parser.add_argument("--device", type=str, default="cuda:0")
     parser.add_argument("--gpus", type=str, default=None,
-                        help="Multi-GPU: comma-separated GPU IDs (e.g. 0,1,2,3)")
+                        help="Multi-GPU: comma-separated GPU IDs (e.g. 0,1,2,4)")
     parser.add_argument("--fps", type=float, default=5.0)
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()

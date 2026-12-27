@@ -41,20 +41,20 @@ non-navi cases are simply skipped, not errored.
 ```bash
 nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader
 ```
-Pass them with `--gpus 0,1,2,3` (default: all visible GPUs).
+Pass them with `--gpus 0,1,2,4` (default: all visible GPUs).
 
 ### 3. Precompute (background, slowest phase)
 
 ```bash
 mkdir -p logs
-nohup python main.py --model <model> --phase precompute --gpus 0,1,2,3 \
+nohup python main.py --model <model> --phase precompute --gpus 0,1,2,4 \
   > logs/eval_<model>_precompute.log 2>&1 &
 ```
 
 ### 4. GPU metrics
 
 ```bash
-nohup python main.py --model <model> --phase gpu --gpus 0,1,2,3 \
+nohup python main.py --model <model> --phase gpu --gpus 0,1,2,4 \
   > logs/eval_<model>_gpu.log 2>&1 &
 ```
 Scope with `--metrics`: dimension names (`quality`, `consistency`, `interaction`,

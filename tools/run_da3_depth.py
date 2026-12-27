@@ -10,7 +10,7 @@ Usage:
 
     # Batch: all videos in a directory
     python tools/run_da3_depth.py --video_dir work_dirs/hunyuan/videos \
-        --output_base work_dirs/hunyuan/da3_cache --gpus 0,1,2,3
+        --output_base work_dirs/hunyuan/da3_cache --gpus 0,1,2,4
 
 Output:
     {output_dir}/

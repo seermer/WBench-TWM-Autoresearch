@@ -10,7 +10,7 @@ Usage:
 
     # Batch: all videos in a directory
     python tools/run_megasam.py --video_dir work_dirs/hunyuan/videos \
-        --output_dir work_dirs/hunyuan/megasam --gpus 0,1,2,3
+        --output_dir work_dirs/hunyuan/megasam --gpus 0,1,2,4
 
 Output:
     .npz with keys: cam_c2w (N,4,4), camera_centers (N,3), intrinsic, stride, fps

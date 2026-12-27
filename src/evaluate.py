@@ -580,7 +580,7 @@ def main():
   python src/evaluate.py --video video.mp4 --metrics video_quality segment_continuity
 
   # Batch mode
-  python src/evaluate.py --video_dir videos/ --metrics video_quality --gpus 0,1,2,3
+  python src/evaluate.py --video_dir videos/ --metrics video_quality --gpus 0,1,2,4
 """,
     )
     parser.add_argument("--video", type=str, help="Path to a single video file")
