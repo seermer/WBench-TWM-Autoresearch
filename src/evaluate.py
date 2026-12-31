@@ -105,7 +105,7 @@ def evaluate_navigation(poses_path: str, case_data: dict) -> Dict[str, Any]:
     npz = np.load(poses_path)
     poses = npz["cam_c2w"]
 
-    all_actions = [t["action"] for t in case_data["interactions"]]
+    all_actions = [t.get("navigation", t["action"]) for t in case_data["interactions"]]
     n_turns = len(all_actions)
     n_poses = len(poses)
     per_turn = n_poses // n_turns
@@ -344,7 +344,7 @@ def evaluate_full(video_path: str, case_data: dict, device: str = "cuda",
     navi_actions = {"W", "S", "A", "D", "left", "right", "up", "down",
                     "forward", "backward", "cam_left", "cam_right", "cam_up", "cam_down"}
     interactions = case_data.get("interactions", [])
-    is_navi = any(t.get("action", "") in navi_actions or t.get("type") == "navigation"
+    is_navi = any(t.get("navigation", t.get("action", "")) in navi_actions or t.get("type") == "navigation"
                   for t in interactions)
 
     if is_navi and poses_path and os.path.exists(poses_path):
@@ -361,7 +361,7 @@ def evaluate_full(video_path: str, case_data: dict, device: str = "cuda",
     # --- 5. Spatial Consistency (requires MegaSAM poses, loop case) ---
     if is_navi and poses_path and os.path.exists(poses_path):
         from src.metrics.consistency.spatial_consistency import SYMMETRIC_PAIRS
-        actions = [t.get("action", "") for t in interactions]
+        actions = [t.get("navigation", t.get("action", "")) for t in interactions]
         n = len(actions)
         is_loop = n >= 2 and all(
             (actions[i], actions[n - 1 - i]) in SYMMETRIC_PAIRS for i in range(n // 2)

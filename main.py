@@ -79,7 +79,7 @@ def is_navi_case(case_data):
     NAVI_ACTIONS = {"W", "A", "S", "D", "left", "right", "up", "down",
                     "forward", "backward", "cam_left", "cam_right", "cam_up", "cam_down"}
     interactions = case_data.get("interactions", [])
-    return any(t.get("action", "") in NAVI_ACTIONS or t.get("type") == "navigation"
+    return any(t.get("navigation", t.get("action", "")) in NAVI_ACTIONS or t.get("type") == "navigation"
                for t in interactions)
 
 
@@ -338,7 +338,8 @@ def _get_applicable_cases(metric, videos, cases_dir, model_dir):
             if not (is_navi_case(cd) and os.path.exists(poses_file)):
                 continue
             interactions = cd.get("interactions", [])
-            nav_acts = [t.get("action", "") for t in interactions if t.get("type") == "navigation"]
+            nav_acts = [t.get("navigation", t.get("action", "")) for t in interactions
+                        if t.get("type") == "navigation" or "navigation" in t]
             n = len(nav_acts)
             if n >= 2 and all((nav_acts[i], nav_acts[n-1-i]) in SYMMETRIC_PAIRS for i in range(n//2)):
                 applicable.append((cid, vp, cd))

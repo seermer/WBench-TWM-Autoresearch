@@ -116,6 +116,8 @@ class BaseVideoModel(ABC):
         itype = interaction.get("type", "")
         prompt = interaction.get("prompt", "")
 
+        if "navigation" in interaction and not prompt:
+            parts.append(f"Camera moves: {interaction['navigation']}")
         if prompt:
             parts.append(prompt)
         elif itype == "navigation":

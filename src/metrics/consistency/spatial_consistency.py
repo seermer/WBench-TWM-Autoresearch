@@ -44,7 +44,7 @@ def find_loop_cases(cases_dir: str) -> List[Tuple[str, dict]]:
     loop_cases = []
     for file_path in files:
         case_data = json.load(open(file_path))
-        actions = [t["action"] for t in case_data.get("interactions", [])]
+        actions = [t.get("navigation", t["action"]) for t in case_data.get("interactions", [])]
         if not actions or actions[0] not in NAVI_ACTIONS:
             continue
         n = len(actions)

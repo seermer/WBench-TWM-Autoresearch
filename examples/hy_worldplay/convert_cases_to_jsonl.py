@@ -47,7 +47,7 @@ def action_to_navigation(action_str):
 def has_navigation_action(case):
     """检查 case 是否包含至少一个导航动作"""
     for interaction in case.get('interactions', []):
-        action = interaction.get('action', interaction.get('action_key', ''))
+        action = interaction.get('navigation', interaction.get('action', interaction.get('action_key', '')))
         if action_to_navigation(action) is not None:
             return True
     return False
@@ -59,7 +59,7 @@ def has_lr_rotation(case):
         return False
     lr_keys = {'→', 'right', '←', 'left'}
     for interaction in case.get('interactions', []):
-        action = interaction.get('action', interaction.get('action_key', ''))
+        action = interaction.get('navigation', interaction.get('action', interaction.get('action_key', '')))
         parts = [p.strip() for p in action.split('+')]
         if any(p in lr_keys for p in parts):
             return True
@@ -262,7 +262,7 @@ def convert_case(case, data_root, duration=4, short=False):
 
     for i, interaction in enumerate(interactions):
         idx = str(i)
-        action = interaction.get('action', interaction.get('action_key', 'stop'))
+        action = interaction.get('navigation', interaction.get('action', interaction.get('action_key', 'stop')))
 
         nav = action_to_navigation(action)
         if nav:

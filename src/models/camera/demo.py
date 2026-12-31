@@ -34,7 +34,7 @@ def main():
     nav = case_to_navigation(case)
     print("\n--- per-turn navigation intent ---")
     for i, inter in enumerate(case.get("interactions", [])):
-        action = inter.get("action", inter.get("action_key", ""))
+        action = inter.get("navigation", inter.get("action", inter.get("action_key", "")))
         sig = nav["navigation"][str(i)]
         tag = "" if action_to_navigation(action) is not None else "  (non-nav -> zero)"
         print(f"  turn {i}: {action!r:>10} -> move={sig['move']} yaw={sig['yaw']} pitch={sig['pitch']}{tag}")

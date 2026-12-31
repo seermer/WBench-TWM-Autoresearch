@@ -90,7 +90,7 @@ def case_to_navigation(case: Dict[str, Any], duration: float = 4.0) -> Dict[str,
 
     for i, interaction in enumerate(interactions):
         idx = str(i)
-        action = interaction.get("action", interaction.get("action_key", "stop"))
+        action = interaction.get("navigation", interaction.get("action", interaction.get("action_key", "stop")))
         nav = action_to_navigation(action)
         navigation[idx] = nav if nav is not None else {"move": [0, 0], "yaw": 0, "pitch": 0}
         chunk_length[idx] = duration

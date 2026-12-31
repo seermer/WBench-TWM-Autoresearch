@@ -5,7 +5,7 @@ Usage: python auto_interact.py <case_json> [template_png] [key_duration_s]
   e.g. python auto_interact.py data/cases/case_1.json genie3/t.png 5
 
 Flow:
-  1. Read navigation interactions from the case JSON (type == "navigation").
+  1. Read navigation interactions from the case JSON (type == "navigation", or a "navigation" key on a skill turn).
   2. Poll the screen with OpenCV template matching until the in-world UI appears
      (WASD cluster for Genie3 / single "A" for Happy Oyster).
   3. Press each turn's keys for `key_duration` seconds, no gap between turns.
@@ -194,7 +194,7 @@ def load_nav_interactions(case_path):
     with open(case_path, "r", encoding="utf-8") as f:
         data = json.load(f)
     interactions = data.get("interactions", [])
-    nav = [i for i in interactions if i["type"] == "navigation"]
+    nav = [i for i in interactions if i["type"] == "navigation" or "navigation" in i]
     return data.get("id", "?"), nav
 
 
@@ -299,7 +299,7 @@ def main():
     print(f"{'='*50}")
     print(f"Case {case_id} -- {len(nav_interactions)} navigation turns")
     for i, inter in enumerate(nav_interactions):
-        print(f"  Turn {inter['turn']}: {inter['action']}")
+        print(f"  Turn {inter['turn']}: {inter.get('navigation', inter['action'])}")
     print(f"{'='*50}")
 
     # Check template
@@ -336,7 +336,7 @@ def main():
             print("Interrupted")
             break
 
-        action = inter["action"]
+        action = inter.get("navigation", inter["action"])
         keys = parse_action(action)
         display = get_action_display(action)
         if not keys:

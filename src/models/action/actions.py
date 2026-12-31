@@ -86,7 +86,7 @@ def case_to_actions(case: Dict[str, Any], duration: float = 4.0) -> Dict[str, An
     actions: List[Dict[str, Any]] = []
     for i, interaction in enumerate(interactions):
         idx = str(i)
-        raw = interaction.get("action", interaction.get("action_key", "stop"))
+        raw = interaction.get("navigation", interaction.get("action", interaction.get("action_key", "stop")))
         tokens = [t.strip() for t in raw.split("+")] if action_to_navigation(raw) is not None else []
         km = navigation_to_keyboard_mouse(nav["navigation"][idx])
         actions.append({

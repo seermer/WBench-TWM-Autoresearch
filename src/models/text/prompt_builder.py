@@ -82,12 +82,13 @@ def build_turn_prompt(
     itype = interaction.get("type", "")
     action = interaction.get("action", "")
 
-    if itype == "navigation":
+    if itype == "navigation" or "navigation" in interaction:
+        key = interaction.get("navigation", action)
         action_map = THIRD_PERSON_ACTIONS if perspective == "third_person" else FIRST_PERSON_ACTIONS
-        motion_desc = action_map.get(action, f"Camera moves: {action}")
+        motion_desc = action_map.get(key, f"Camera moves: {key}")
         parts.append(motion_desc)
 
-    elif itype == "event_edit":
+    if itype == "event_edit":
         parts.append(action)
 
     elif itype == "subject_action":

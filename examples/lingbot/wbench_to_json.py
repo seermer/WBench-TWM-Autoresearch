@@ -73,7 +73,7 @@ def is_all_navigation(case: dict) -> bool:
 def nav_prefix_len(case: dict) -> int:
     n = 0
     for it in case.get("interactions", []):
-        if it.get("type") == "navigation":
+        if it.get("type") == "navigation" or "navigation" in it:
             n += 1
         else:
             break
@@ -144,7 +144,7 @@ def convert_case(case: dict, images_dir: str, secs_per_turn: int) -> dict | None
     chunk_length = {}
     k = 0
     for it in nav_turns:
-        parsed = parse_action(it["action"])
+        parsed = parse_action(it.get("navigation", it["action"]))
         if parsed is None:
             break
         fwd, right, yaw, pitch = parsed
